@@ -172,20 +172,22 @@
       gap: 6px 18px;
     }
 
-    .tag-filter a {
-      font-size: 0.88rem;
-      color: #8a7f70;
+    /* ハッシュタグ共通（「作品を探す」ページのタグと同じ色・フォント） */
+    a.tag {
+      color: #8c6450;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "游ゴシック", Meiryo, sans-serif;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
       text-decoration: none;
-      letter-spacing: 0.03em;
-      padding-bottom: 2px;
-      border-bottom: 1px solid transparent;
     }
 
-    .tag-filter a:hover { color: #2c2c2c; }
+    a.tag:hover { color: #2c2c2c; }
+
+    .tag-filter a { font-size: 0.85rem; }
 
     .tag-filter a.active {
       color: #2c2c2c;
-      border-bottom-color: #2c2c2c;
+      font-weight: bold;
     }
 
     .timeline {
@@ -198,9 +200,17 @@
       border-bottom: 1px solid #e8e2d9;
     }
 
-    .post-date {
-      display: block;
+    /* ハッシュタグ（左）＋日付（右）の行 */
+    .post-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
       margin-top: 10px;
+    }
+
+    .post-date {
+      margin-left: auto;
+      flex-shrink: 0;
       font-size: 0.78rem;
       color: #aaa;
       letter-spacing: 0.08em;
@@ -217,24 +227,21 @@
       text-decoration: underline;
     }
 
-    .post-text a.tag { color: #8a7f70; text-decoration: none; white-space: nowrap; }
-    .post-text a.tag:hover { color: #2c2c2c; text-decoration: underline; }
+    .post-text a.tag {
+      font-size: 0.85em;
+      color: #8c6450;
+      text-decoration: none;
+    }
+
+    .post-text a.tag:hover { color: #2c2c2c; }
 
     .post-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 14px;
-      margin-top: 10px;
+      gap: 4px 12px;
     }
 
-    .post-tags a {
-      font-size: 0.82rem;
-      color: #8a7f70;
-      text-decoration: none;
-      letter-spacing: 0.03em;
-    }
-
-    .post-tags a:hover { color: #2c2c2c; text-decoration: underline; }
+    .post-tags a { font-size: 0.72rem; }
 
     .status {
       text-align: center;
@@ -577,24 +584,29 @@ https://books.rakuten.co.jp/rk/0123456789abcdef0123456789abcdef/?l-id=search-c-i
       fillText(text, p.text);
       li.appendChild(text);
 
-      // 2. ハッシュタグ（本文中に書かれていないものだけ）
+      // 2. ハッシュタグ（左）＋日付（右）
+      const meta = document.createElement("div");
+      meta.className = "post-meta";
+
+      // ハッシュタグは本文中に書かれていないものだけ
       const inText = collectTags("", p.text);
       const extra = p.tags.filter(t => !inText.includes(t));
       if (extra.length) {
         const tags = document.createElement("div");
         tags.className = "post-tags";
         extra.forEach(t => tags.appendChild(tagLink(t)));
-        li.appendChild(tags);
+        meta.appendChild(tags);
       }
 
-      // 3. 日付
       if (p.date) {
         const time = document.createElement("time");
         time.className = "post-date";
         time.dateTime = formatDate(p.date).replace(/\./g, "-");
         time.textContent = formatDate(p.date);
-        li.appendChild(time);
+        meta.appendChild(time);
       }
+
+      if (meta.children.length) li.appendChild(meta);
 
       return li;
     }
