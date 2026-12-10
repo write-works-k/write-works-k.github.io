@@ -83,8 +83,8 @@
       transition: opacity 0.2s;
     }
 
-    .header-nav-item:first-child {
-      border-right: 1px solid #d6cfc4;
+    .header-nav-item + .header-nav-item {
+      border-left: 1px solid #d6cfc4;
     }
 
     .header-nav-item:hover {
@@ -496,6 +496,12 @@
         font-size: 1.8rem;
       }
 
+      /* ヘッダーナビ3項目が収まるように余白と文字を詰める */
+      .header-nav-item { padding: 10px 6px; }
+      .header-nav-item .nav-label { font-size: 0.85rem; letter-spacing: 0.08em; }
+      .header-nav-item .nav-desc { font-size: 0.68rem; letter-spacing: 0; }
+
+
       /* taglineを縦積み・右寄せでハンバーガーと反対側へ */
       .header-title-area {
         flex-direction: column;
@@ -588,6 +594,10 @@
         <span class="nav-label">作品を探す</span>
         <span class="nav-desc">キーワード作品検索</span>
       </a>
+      <a href="news.html" class="header-nav-item">
+        <span class="nav-label">更新履歴</span>
+        <span class="nav-desc">お知らせ・つぶやき</span>
+      </a>
       <a href="contact.html" class="header-nav-item">
         <span class="nav-label">著者について</span>
         <span class="nav-desc">連絡先はこちら</span>
@@ -610,6 +620,7 @@
     <nav>
       <a href="index.html">出版書籍</a>
       <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
       <a href="contact.html">著者について</a>
     </nav>
   </div>
@@ -788,6 +799,7 @@
   <footer>
     <nav class="footer-nav">
       <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
       <a href="contact.html">著者について</a>
     </nav>
     <p>&copy; 2026 Kei Kizaki. All rights reserved.</p>

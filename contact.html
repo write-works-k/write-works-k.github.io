@@ -40,8 +40,14 @@
     /* ===== ヘッダー ===== */
     header {
       text-align: center;
-      padding: 60px 20px 40px;
-      border-bottom: 1px solid #d6cfc4;
+      padding: 28px 20px 0;
+    }
+
+    .header-title-area {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 16px;
     }
 
     header h1 {
@@ -52,10 +58,51 @@
     }
 
     header p.tagline {
-      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #aaa;
+      letter-spacing: 0.12em;
+    }
+
+    /* ===== ヘッダー下部ナビ ===== */
+    .header-nav {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      border-top: 1px solid #d6cfc4;
+      border-bottom: 1px solid #d6cfc4;
+    }
+
+    .header-nav-item {
+      flex: 1;
+      max-width: 280px;
+      text-align: center;
+      text-decoration: none;
+      color: #2c2c2c;
+      padding: 12px 24px;
+      transition: opacity 0.2s;
+    }
+
+    .header-nav-item + .header-nav-item {
+      border-left: 1px solid #d6cfc4;
+    }
+
+    .header-nav-item:hover {
+      opacity: 0.6;
+    }
+
+    .header-nav-item .nav-label {
       font-size: 0.95rem;
-      color: #888;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .header-nav-item .nav-desc {
+      font-size: 0.75rem;
+      color: #999;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+      display: block;
     }
 
 /* ===== ハンバーガーボタン ===== */
@@ -157,7 +204,7 @@
     main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 60px 20px 80px;
+      padding: 40px 20px 80px;
     }
 
     .section-title {
@@ -300,6 +347,33 @@
         font-size: 1.8rem;
       }
 
+      /* taglineを縦積み・右寄せでハンバーガーと反対側へ */
+      .header-title-area {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+      }
+
+      .tagline-sep {
+        display: none;
+      }
+
+      .tagline-part {
+        display: block;
+      }
+
+      header p.tagline {
+        text-align: right;
+        font-size: 0.8rem;
+        line-height: 1.6;
+      }
+
+      /* ヘッダーナビ3項目が収まるように余白と文字を詰める */
+      .header-nav-item { padding: 10px 6px; }
+      .header-nav-item .nav-label { font-size: 0.85rem; letter-spacing: 0.08em; }
+      .header-nav-item .nav-desc { font-size: 0.68rem; letter-spacing: 0; }
+
+
       .profile-image {
         display: none;
       }
@@ -319,8 +393,25 @@
 
   <!-- ヘッダー -->
   <header>
-    <h1>キザキ ケイ</h1>
-    <p class="tagline">小説家 / Novelist</p>
+    <div class="header-title-area">
+      <h1>キザキ ケイ</h1>
+      <p class="tagline"><span class="tagline-part">小説家</span><span class="tagline-sep"> / </span><span class="tagline-part">Novelist</span></p>
+    </div>
+
+    <nav class="header-nav">
+      <a href="index.html" class="header-nav-item">
+        <span class="nav-label">出版書籍</span>
+        <span class="nav-desc">書籍化作品の紹介</span>
+      </a>
+      <a href="works.html" class="header-nav-item">
+        <span class="nav-label">作品を探す</span>
+        <span class="nav-desc">キーワード作品検索</span>
+      </a>
+      <a href="news.html" class="header-nav-item">
+        <span class="nav-label">更新履歴</span>
+        <span class="nav-desc">お知らせ・つぶやき</span>
+      </a>
+    </nav>
   </header>
 
   <!-- ハンバーガーボタン -->
@@ -337,7 +428,8 @@
   <div class="sidebar" id="sidebar">
     <nav>
       <a href="index.html">出版書籍</a>
-<a href="works.html">作品を探す</a>
+      <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
       <a href="contact.html">著者について</a>
     </nav>
   </div>
@@ -399,6 +491,7 @@
     <nav class="footer-nav">
       <a href="index.html">出版書籍</a>
       <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
     </nav>
     <p>&copy; 2026 Kei Kizaki. All rights reserved.</p>
   </footer>
