@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VQC16LBKPZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-VQC16LBKPZ');
+</script>
+
+<!-- TwitterCard -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@kkei_moon">
+<meta property="og:url" content="https://write-works-k.github.io/news.html">
+<meta property="og:title" content="キザキケイ著作紹介サイト-更新履歴">
+<meta property="og:description" content="更新履歴・お知らせ">
+<meta property="og:image" content="https://write-works-k.github.io/twittercard.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新履歴 | キザキケイ著作紹介サイト</title>
+  <style>
+    /* ===== 基本設定 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #faf8f5;
+      color: #2c2c2c;
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "游明朝", Georgia, serif;
+      line-height: 1.8;
+    }
+
+    /* ===== ヘッダー ===== */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      border-bottom: 1px solid #d6cfc4;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      letter-spacing: 0.15em;
+      font-weight: normal;
+      color: #1a1a1a;
+    }
+
+    header p.tagline {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #888;
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== ハンバーガーボタン ===== */
+    .hamburger {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      z-index: 200;
+      background-color: rgba(250, 248, 245, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 4px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border: none;
+      padding: 0;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background-color: #2c2c2c;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ===== オーバーレイ ===== */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0,0,0,0.3);
+      z-index: 100;
+    }
+
+    .overlay.open { display: block; }
+
+    /* ===== サイドバー ===== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 100%;
+      background-color: #faf8f5;
+      border-right: 1px solid #d6cfc4;
+      z-index: 150;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      padding: 80px 32px 40px;
+    }
+
+    .sidebar.open { transform: translateX(0); }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sidebar nav a {
+      color: #2c2c2c;
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .sidebar nav a:hover { text-decoration: underline; }
+
+    /* ===== メインコンテンツ ===== */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 20px 80px;
+    }
+
+    /* ===== タイムライン ===== */
+    .timeline-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* タイトル（左）＋ハッシュタグ（右） */
+    .timeline-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: normal;
+      letter-spacing: 0.2em;
+      color: #888;
+    }
+
+    .tag-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+    }
+
+    .tag-filter a {
+      font-size: 0.88rem;
+      color: #8a7f70;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .tag-filter a:hover { color: #2c2c2c; }
+
+    .tag-filter a.active {
+      color: #2c2c2c;
+      border-bottom-color: #2c2c2c;
+    }
+
+    .timeline {
+      list-style: none;
+      border-top: 1px solid #e8e2d9;
+    }
+
+    .post {
+      padding: 24px 4px;
+      border-bottom: 1px solid #e8e2d9;
+    }
+
+    .post-date {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #aaa;
+      letter-spacing: 0.08em;
+    }
+
+    .post-text {
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-text a {
+      color: #2c2c2c;
+      text-decoration: underline;
+    }
+
+    .post-text a.tag { color: #8a7f70; text-decoration: none; white-space: nowrap; }
+    .post-text a.tag:hover { color: #2c2c2c; text-decoration: underline; }
+
+    .post-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 10px;
+    }
+
+    .post-tags a {
+      font-size: 0.82rem;
+      color: #8a7f70;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .post-tags a:hover { color: #2c2c2c; text-decoration: underline; }
+
+    .status {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #aaa;
+      padding: 40px 0;
+      letter-spacing: 0.05em;
+    }
+
+    .more-btn {
+      display: none;
+      margin: 32px auto 0;
+      padding: 10px 32px;
+      background: none;
+      border: 1px solid #d6cfc4;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #555;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+    }
+
+    .more-btn.show { display: block; }
+    .more-btn:hover { background-color: #f1ede7; }
+
+    /* ===== フッター ===== */
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid #d6cfc4;
+      font-size: 0.8rem;
+      color: #aaa;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 32px;
+      margin-bottom: 16px;
+    }
+
+    .footer-nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-nav a:hover { color: #2c2c2c; text-decoration: underline; }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.8rem; }
+      .post { padding: 20px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <h1>キザキ ケイ</h1>
+    <p class="tagline">小説家 / Novelist</p>
+  </header>
+
+  <!-- ハンバーガーボタン -->
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- 背景暗幕 -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- サイドバー -->
+  <div class="sidebar" id="sidebar">
+    <nav>
+      <a href="index.html">出版書籍</a>
+      <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
+      <a href="contact.html">著者について</a>
+    </nav>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main>
+    <div class="timeline-wrap">
+      <div class="timeline-head">
+        <h2 class="section-title">更新履歴</h2>
+        <nav class="tag-filter" id="tagFilter" aria-label="ハッシュタグで絞り込む"></nav>
+      </div>
+
+      <ul class="timeline" id="timeline"></ul>
+      <p class="status" id="status">読み込み中…</p>
+      <button type="button" class="more-btn" id="moreBtn">もっと見る</button>
+    </div>
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <nav class="footer-nav">
+      <a href="index.html">出版書籍</a>
+      <a href="works.html">作品を探す</a>
+      <a href="news.html">更新履歴</a>
+    </nav>
+    <p>&copy; 2026 Kei Kizaki. All rights reserved.</p>
+  </footer>
+
+  <script>
+    /* ===== メニュー ===== */
+    const hamburger = document.getElementById("hamburger");
+    const sidebar   = document.getElementById("sidebar");
+    const overlay   = document.getElementById("overlay");
+
+    function openMenu() {
+      hamburger.classList.add("open");
+      sidebar.classList.add("open");
+      overlay.classList.add("open");
+    }
+
+    function closeMenu() {
+      hamburger.classList.remove("open");
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    }
+
+    hamburger.addEventListener("click", function() {
+      sidebar.classList.contains("open") ? closeMenu() : openMenu();
+    });
+
+    overlay.addEventListener("click", closeMenu);
+  </script>
+
+  <script>
+    /* =========================================================
+       設定（ここだけ書き換えてください）
+       ========================================================= */
+
+    // スプレッドシートの「ウェブに公開」で取得したCSVのURL
+    // 空のままだとサンプル投稿が表示されます
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfXJqIuWc6RvRKlwXuPJiXPROhbyUb9GUByDGuvMGgUIefZHbF0ggBGxNgOqgTWubTy2Kc0N9nykbc/pub?output=csv";
+
+    // タイトル横に並べるハッシュタグ（# は付けずに書く）
+    const FILTER_TAGS = ["お知らせ", "つぶやき", "その他"];
+
+    // タイトル横の先頭に「すべて」を出すか（不要なら false）
+    const SHOW_ALL_LINK = true;
+
+    // この文字数より長いURLは「https://example.com/…」のように短く表示する
+    const URL_MAX_LENGTH = 40;
+
+    // 一度に表示する件数（「もっと見る」で追加表示）
+    const PAGE_SIZE = 20;
+
+    /* =========================================================
+       スプレッドシートの列
+         A列：日時（Googleフォームのタイムスタンプ、または 2026/12/10 13:00 の形式）
+         B列：本文（改行OK）
+         C列：タグ（スペースかカンマ区切り。# はあってもなくてもOK）
+       1行目は見出し行として読み飛ばします。
+       本文中に書いた #タグ もタグとして扱います。
+       ========================================================= */
+
+    const SAMPLE_CSV =
+`日時,本文,タグ
+2026/12/10 13:00:00,"新刊の書影を公開しました。
+発売日は来月です。",#お知らせ
+2026/12/05 21:30:00,今日は一日中プロットを練っていました。 #つぶやき,
+2026/11/28 10:15:00,サイトに「作品を探す」ページを追加しました。,#その他
+2026/11/20 18:00:00,"電子書籍版の配信が始まりました。
+https://books.rakuten.co.jp/rk/0123456789abcdef0123456789abcdef/?l-id=search-c-item-text-01&scid=af_pc_etc
+ご感想お待ちしています。",#お知らせ`;
+
+    const timelineEl = document.getElementById("timeline");
+    const statusEl   = document.getElementById("status");
+    const moreBtn    = document.getElementById("moreBtn");
+    const tagFilter  = document.getElementById("tagFilter");
+
+    let allPosts = [];
+    let shownCount = PAGE_SIZE;
+
+    /* ----- CSV読み込み（改行・ダブルクォート入りの本文に対応） ----- */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], field = "", inQuotes = false;
+      text = text.replace(/^﻿/, "");
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else if (c === '"') {
+          inQuotes = true;
+        } else if (c === ",") {
+          row.push(field); field = "";
+        } else if (c === "\n" || c === "\r") {
+          if (c === "\r" && text[i + 1] === "\n") i++;
+          row.push(field); rows.push(row); row = []; field = "";
+        } else field += c;
+      }
+      if (field !== "" || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    /* ----- 日時 ----- */
+    function parseDate(str) {
+      const m = String(str).trim().match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})(?:\D+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (!m) return null;
+      return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+    }
+
+    function formatDate(d) {
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+    }
+
+    /* ----- タグ ----- */
+    const TAG_IN_TEXT = /#([^\s#、。,，.!?！？「」『』()（）]+)/g;
+
+    function collectTags(tagCell, body) {
+      const tags = [];
+      const add = t => {
+        t = t.replace(/^[#＃]+/, "").trim();
+        if (t && !tags.includes(t)) tags.push(t);
+      };
+      String(tagCell || "").split(/[\s,、，]+/).forEach(add);
+      String(body || "").replace(/＃/g, "#").replace(TAG_IN_TEXT, (_, t) => add(t));
+      return tags;
+    }
+
+    /* ----- データ整形 ----- */
+    function toPosts(rows) {
+      return rows.slice(1)
+        .filter(r => r.length >= 2 && String(r[1]).trim() !== "")
+        .map((r, i) => {
+          const date = parseDate(r[0]);
+          return {
+            date,
+            text: String(r[1]).trim(),
+            tags: collectTags(r[2], r[1]),
+            order: i
+          };
+        })
+        .sort((a, b) => {
+          const ta = a.date ? a.date.getTime() : 0;
+          const tb = b.date ? b.date.getTime() : 0;
+          return tb - ta || b.order - a.order; // 新しい順
+        });
+    }
+
+    /* ----- URL の ?tag= で絞り込み状態を管理（URLを共有すると絞り込んだまま開けます） ----- */
+    function getActiveTag() {
+      return new URLSearchParams(location.search).get("tag") || "";
+    }
+
+    function setActiveTag(tag) {
+      const url = new URL(location.href);
+      if (tag) url.searchParams.set("tag", tag);
+      else url.searchParams.delete("tag");
+      history.pushState(null, "", url);
+      shownCount = PAGE_SIZE;
+      render();
+      const top = tagFilter.getBoundingClientRect().top + window.scrollY - 80;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    function tagLink(tag, label) {
+      const a = document.createElement("a");
+      a.className = "tag";
+      a.href = tag ? "?tag=" + encodeURIComponent(tag) : location.pathname;
+      a.textContent = label || "#" + tag;
+      a.dataset.tag = tag;
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        // 選択中のタグをもう一度押すと解除
+        setActiveTag(tag && tag === getActiveTag() ? "" : tag);
+      });
+      return a;
+    }
+
+    /* タイトル横のハッシュタグ */
+    function buildTagFilter() {
+      if (SHOW_ALL_LINK) tagFilter.appendChild(tagLink("", "すべて"));
+      FILTER_TAGS.forEach(t => tagFilter.appendChild(tagLink(t)));
+    }
+
+    /* 長いURLは「https://ドメイン/…」に短縮 */
+    function shortUrl(url) {
+      if (url.length <= URL_MAX_LENGTH) return url;
+      try {
+        const u = new URL(url);
+        return u.protocol + "//" + u.host + "/…";
+      } catch (e) {
+        return url.slice(0, URL_MAX_LENGTH) + "…";
+      }
+    }
+
+    /* 本文中のURLと#タグをリンクにする（HTMLとしては解釈しないので安全） */
+    function fillText(el, text) {
+      const pattern = /(https?:\/\/[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+)|[#＃]([^\s#＃、。,，.!?！？「」『』()（）]+)/g;
+      let last = 0, m;
+      while ((m = pattern.exec(text)) !== null) {
+        let end = pattern.lastIndex;
+        if (m[1]) {
+          // 文末の句読点や閉じカッコはURLに含めない
+          let url = m[1];
+          while (/[.,!?)\]']$/.test(url)) url = url.slice(0, -1);
+          end = m.index + url.length;
+          pattern.lastIndex = end;
+
+          el.appendChild(document.createTextNode(text.slice(last, m.index)));
+          const a = document.createElement("a");
+          a.href = url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = shortUrl(url);
+          if (a.textContent !== url) a.title = url;
+          el.appendChild(a);
+        } else {
+          el.appendChild(document.createTextNode(text.slice(last, m.index)));
+          el.appendChild(tagLink(m[2]));
+        }
+        last = end;
+      }
+      el.appendChild(document.createTextNode(text.slice(last)));
+    }
+
+    function buildPost(p) {
+      const li = document.createElement("li");
+      li.className = "post";
+
+      // 1. 本文
+      const text = document.createElement("p");
+      text.className = "post-text";
+      fillText(text, p.text);
+      li.appendChild(text);
+
+      // 2. ハッシュタグ（本文中に書かれていないものだけ）
+      const inText = collectTags("", p.text);
+      const extra = p.tags.filter(t => !inText.includes(t));
+      if (extra.length) {
+        const tags = document.createElement("div");
+        tags.className = "post-tags";
+        extra.forEach(t => tags.appendChild(tagLink(t)));
+        li.appendChild(tags);
+      }
+
+      // 3. 日付
+      if (p.date) {
+        const time = document.createElement("time");
+        time.className = "post-date";
+        time.dateTime = formatDate(p.date).replace(/\./g, "-");
+        time.textContent = formatDate(p.date);
+        li.appendChild(time);
+      }
+
+      return li;
+    }
+
+    function render() {
+      const tag = getActiveTag();
+      const list = tag ? allPosts.filter(p => p.tags.includes(tag)) : allPosts;
+
+      tagFilter.querySelectorAll("a").forEach(a => {
+        a.classList.toggle("active", a.dataset.tag === tag);
+      });
+
+      timelineEl.innerHTML = "";
+      list.slice(0, shownCount).forEach(p => timelineEl.appendChild(buildPost(p)));
+
+      if (list.length === 0) {
+        statusEl.textContent = tag ? "このタグの投稿はまだありません。" : "まだ投稿はありません。";
+        statusEl.style.display = "";
+      } else {
+        statusEl.style.display = "none";
+      }
+      moreBtn.classList.toggle("show", list.length > shownCount);
+    }
+
+    moreBtn.addEventListener("click", () => {
+      shownCount += PAGE_SIZE;
+      render();
+    });
+
+    buildTagFilter();
+    window.addEventListener("popstate", () => { shownCount = PAGE_SIZE; render(); });
+
+    /* ----- 読み込み ----- */
+    (async function load() {
+      try {
+        let csv = SAMPLE_CSV;
+        if (CSV_URL) {
+          // キャッシュ回避のために毎回違うパラメータを付ける
+          const res = await fetch(CSV_URL + (CSV_URL.includes("?") ? "&" : "?") + "_=" + Date.now());
+          if (!res.ok) throw new Error(res.status);
+          csv = await res.text();
+        }
+        allPosts = toPosts(parseCSV(csv));
+        render();
+      } catch (e) {
+        statusEl.textContent = "読み込めませんでした。時間をおいて再度お試しください。";
+        console.error(e);
+      }
+    })();
+  </script>
+
+</body>
+</html>
