@@ -246,6 +246,27 @@
       padding: 4px 14px;
     }
 
+    /* ===== 連載中カード（構造は新刊と同じ・色違い） ===== */
+    .book-card.serializing {
+      background-color: #f5f9f6;
+      border: 1px solid #9db8a6;
+      border-radius: 2px;
+      padding: 32px;
+      position: relative;
+      margin-bottom: 48px;
+    }
+
+    .serializing-badge {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      background-color: #4a6b57;
+      color: #faf8f5;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      padding: 4px 14px;
+    }
+
     .book-cover {
       flex-shrink: 0;
       width: 160px;
@@ -578,11 +599,45 @@
         text-align: left;
       }
     }
+
+    /* キャラ紹介画像は切り抜かずに全体を表示 */
+    .book-card.serializing .book-covers-side .book-cover img.chara-img {
+      height: auto;
+    }
+
+    /* 連載中カード：スマホでは縦並びにしてキャラ紹介を大きく表示 */
+    @media (max-width: 600px) {
+      .book-card.serializing .book-covers-side {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      /* 表紙はほかの作品と同じ大きさ */
+      .book-card.serializing .book-covers-side .book-cover {
+        width: 160px;
+      }
+
+      .book-card.serializing .book-covers-side .book-cover img {
+        width: 160px;
+        height: 224px;
+      }
+
+      /* キャラ紹介はカードの幅いっぱいまで広げる */
+      .book-card.serializing .book-covers-side .book-cover:last-child {
+        width: 100%;
+      }
+
+      .book-card.serializing .book-covers-side .book-cover img.chara-img {
+        width: 100%;
+        height: auto;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ヘッダー：名前とひとこと -->
+  <!-- ヘッダー -->
   <header>
     <div class="header-title-area">
       <h1>キザキ ケイ</h1>
@@ -631,6 +686,37 @@
 
     <div class="book-list">
 
+      <!-- 連載中 -->
+      <div class="book-card serializing" id="serializing">
+        <span class="serializing-badge">連載中</span>
+        <div class="book-covers-side">
+          <div class="book-cover">
+            <img src="itoshigo.jpg" alt="僕のかわいい愛し子が、まさか勇者じゃないなんて 表紙">
+          </div>
+          <div class="book-cover">
+            <p class="volume-label">キャラ紹介</p>
+            <a href="itoshigo_chara.jpg" target="_blank">
+              <img src="itoshigo_chara.jpg" alt="僕のかわいい愛し子が、まさか勇者じゃないなんて キャラ紹介" class="chara-img">
+            </a>
+          </div>
+        </div>
+          <div class="book-info">
+          <h2>僕のかわいい愛し子が、まさか勇者じゃないなんて</h2>
+          <p class="publisher">なみコミ / 2026年〜</p>
+          <p class="synopsis"><span style="background: linear-gradient(transparent 50%, #d5e8da 50%);">拾われた元捨て子 × 勇者を求める転生記憶持ち</span><br>
+            ある日、子どもを拾った。死にそうな子どもはきれいな赤い目をきらきら光らせて、きっと彼こそが「勇者」だろうと思った────なのに。<br>
+            「こんなにかわいい僕の愛し子、勇者じゃないの！？」<br>
+            なぜか勇者を求めるレヴァリース。<br>
+            一方拾われ子のイリオスは、健康的な生活ですくすく育つ。勇者の素質があるように思われるも、なかなか兆候が現れないことにレヴァリースは焦りはじめ……。<br><br>
+            ぽやぽやのんびりお兄さんが執着年下に絡め取られるまでを、黒斑ヨル先生が丁寧にマンガにしてくださってます！<br>
+            原作者完全監修、書き下ろし描写多数！            
+          </p>
+          <div class="buy-links">
+            <a href="https://namicomic.jp/series/eb1caa88d8b1e" target="_blank" class="buy-link has-tag">読みに行く<span class="link-tag">1話無料</span></a>
+          </div>
+        </div>
+      </div>
+
       <!-- 作品1（新刊・1冊構成） -->
       <div class="book-card new-arrival" id="akuma-haigyo">
         <span class="new-arrival-badge">新　刊</span>
@@ -640,7 +726,8 @@
         <div class="book-info">
           <h2>悪魔は廃業です！〜異世界転生チートは隠して地味に生きる〜</h2>
           <p class="publisher">竹書房 / 2026年</p>
-          <p class="synopsis"><span style="background: linear-gradient(transparent 50%, #f5deb3 50%);">年下執着溺愛伯爵令息 × 前世持ち有能だけど地味を装う男爵令息</span><br>
+          <p class="synopsis">
+            <span style="background: linear-gradient(transparent 50%, #f5deb3 50%);">年下執着溺愛伯爵令息 × 前世持ち有能だけど地味を装う男爵令息</span><br>
             転生者のミケルは、前世の記憶と強い魔力で無双する学生時代を過ごしたが……<br>
 あまりに強すぎたせいで「赤髪の悪魔」なんてあだ名をつけられ、暗黒の中等学校時代を過ごすことに。<br>
 高等学院進学と同時に地味な見た目に変え、魔力も押さえて静かに暮らしたい…そんなミケルに、後輩の伯爵子息ナイアスが絡んでくる。<br>
@@ -652,7 +739,6 @@
             <a href="https://amzn.to/45K7KNV" target="_blank" class="buy-link">Amazon</a>
             <a href="https://hb.afl.rakuten.co.jp/ichiba/47cb6127.9d9df13a.47cb6128.9332653d/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Frakutenkobo-ebooks%2Fd7f002d59a58388181b1b9674b459d61%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9" target="_blank" class="buy-link">楽天</a>
             <a href="https://comic.pixiv.net/works/13593" target="_blank" class="buy-link">Pixivコミック</a>
-            <!--<a href="#" target="_blank" class="buy-link">楽天</a>-->
           </div>
         </div>
       </div>
